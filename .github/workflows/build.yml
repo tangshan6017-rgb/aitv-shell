@@ -1,0 +1,20 @@
+name: build-ipa
+on: [push, workflow_dispatch]
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Compile and package unsigned IPA
+        run: |
+          mkdir -p Payload/AiTv.app
+          xcrun -sdk iphoneos swiftc -parse-as-library -target arm64-apple-ios16.0 -O main.swift -o Payload/AiTv.app/AiTv
+          cp Info.plist index.html AppIcon76.png AppIcon120.png AppIcon152.png AppIcon167.png AppIcon180.png Payload/AiTv.app/
+          zip -r AiTv-2.3-unsigned.ipa Payload
+      - name: Release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v2.3
+          files: AiTv-2.3-unsigned.ipa
