@@ -1,0 +1,23 @@
+<!doctype html><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover">
+<body style="margin:0;background:#000;color:#f5c518;font-family:-apple-system;display:flex;align-items:center;justify-content:center;height:100vh">
+<style>
+.spin{position:relative;width:54px;height:54px;margin:22px auto 0}
+.spin i{position:absolute;left:50%;top:50%;width:5px;height:5px;margin:-2.5px;border-radius:50%;background:#f5c518;opacity:.15;animation:fade 1.2s linear infinite}
+@keyframes fade{0%{opacity:1}100%{opacity:.15}}
+</style>
+<div style="text-align:center">
+<div style="font-size:46px;font-weight:800">Ai<span style="color:#fff">Tv</span></div>
+<div class="spin" id="spin"></div>
+<div id="msg" style="color:#888;font-size:14px;margin-top:18px"></div>
+<button id="retry" style="display:none;margin-top:16px;background:#f5c518;color:#000;border:0;border-radius:99px;padding:10px 28px;font-size:16px;font-weight:700">重试</button>
+</div>
+<script>
+var spin=document.getElementById('spin');
+for(var i=0;i<12;i++){var d=document.createElement('i');var a=i*30*Math.PI/180;d.style.transform='translate('+Math.cos(a)*22+'px,'+Math.sin(a)*22+'px)';d.style.animationDelay=(i*0.1-1.2)+'s';spin.appendChild(d);}
+var urls=['https://aitv-site.pages.dev','https://aitv-site.vercel.app','https://tangshan6017-rgb.github.io/aitv-site/'];
+function tryOne(u){return new Promise(function(res){var c=new AbortController();var t=setTimeout(function(){c.abort();res(false);},4500);fetch(u,{cache:'no-store',signal:c.signal}).then(function(r){clearTimeout(t);res(r.ok);}).catch(function(){clearTimeout(t);res(false);});});}
+function go(){document.getElementById('retry').style.display='none';document.getElementById('msg').textContent='';spin.style.display='block';
+(function next(i){if(i>=urls.length){spin.style.display='none';document.getElementById('msg').textContent='网络连不上，检查网络或开小火箭再试';document.getElementById('retry').style.display='inline-block';return;}
+tryOne(urls[i]).then(function(ok){if(ok){location.replace(urls[i]);}else{next(i+1);}});})(0);}
+document.getElementById('retry').onclick=go;go();
+</script>
