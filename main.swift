@@ -26,6 +26,7 @@ final class VC: UIViewController, WKNavigationDelegate {
     override var prefersStatusBarHidden: Bool { false }
     override var supportedInterfaceOrientations: UIInterfaceOrientationMask { .all }
 }
+@main
 final class AppDelegate: UIResponder, UIApplicationDelegate {
     var window: UIWindow?
     func application(_ app: UIApplication,
@@ -36,5 +37,3 @@ final class AppDelegate: UIResponder, UIApplicationDelegate {
         return true
     }
 }
-UIApplicationMain(CommandLine.argc, CommandLine.unsafeArgv, nil,
-                  NSStringFromClass(AppDelegate.self))
