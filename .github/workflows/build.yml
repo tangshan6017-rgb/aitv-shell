@@ -10,7 +10,7 @@ jobs:
       - name: Compile and package unsigned IPA
         run: |
           mkdir -p Payload/AiTv.app
-          xcrun -sdk iphoneos swiftc -target arm64-apple-ios16.0 -O main.swift -o Payload/AiTv.app/AiTv
+          xcrun -sdk iphoneos swiftc -parse-as-library -target arm64-apple-ios16.0 -O main.swift -o Payload/AiTv.app/AiTv
           cp Info.plist index.html AppIcon76.png AppIcon120.png AppIcon152.png AppIcon167.png AppIcon180.png Payload/AiTv.app/
           zip -r AiTv-2.3-unsigned.ipa Payload
       - name: Release
